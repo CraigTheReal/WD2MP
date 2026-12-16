@@ -4,7 +4,8 @@
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
     "memberCount": 3,
-    "supporter": false
+    "supporter": false,
+    "shop": null
   },
   "maintenance": {
     "active": false,
