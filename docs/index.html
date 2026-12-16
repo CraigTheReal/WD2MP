@@ -129,24 +129,26 @@
           <h2 data-i18n="status.title">Project status</h2>
           <p class="sub" id="status-updated"></p>
         </div>
-        <div class="status-grid">
-          <div>
-            <div class="versions">
-              <div class="ver"><span data-i18n="field.client_version">Client</span><strong id="v-client">—</strong></div>
-              <div class="ver"><span data-i18n="field.server_version">Server</span><strong id="v-server">—</strong></div>
-              <div class="ver"><span data-i18n="field.launcher_version">Launcher</span><strong id="v-launcher">—</strong></div>
-            </div>
-            <dl id="status-fields" class="rows"></dl>
-            <div class="issues-box">
-              <h3 data-i18n="issues.title">Known issues</h3>
-              <ul id="issues" class="issues"></ul>
-            </div>
-          </div>
+        <div class="board">
           <article class="goal" id="goal">
-            <span class="goal-label" data-i18n="field.next_milestone">Next milestone</span>
-            <h3 id="goal-title"></h3>
-            <div id="goal-body" class="body"></div>
+            <div class="goal-text">
+              <span class="goal-label" data-i18n="field.next_milestone">Next milestone</span>
+              <h3 id="goal-title"></h3>
+              <div id="goal-body" class="body"></div>
+            </div>
+            <div class="goal-list" id="goal-list" hidden>
+              <span class="goal-label plain" id="goal-list-label" data-i18n="goal.objectives">Key objectives</span>
+              <ul id="goal-items"></ul>
+            </div>
           </article>
+          <div class="strip">
+            <div class="cell"><span data-i18n="field.client_version">Client</span><strong id="v-client">—</strong><small id="v-client-sub"></small></div>
+            <div class="cell"><span data-i18n="field.server_version">Server</span><strong id="v-server">—</strong><small id="v-server-sub"></small></div>
+            <div class="cell"><span data-i18n="field.launcher_version">Launcher</span><strong id="v-launcher">—</strong><small id="v-launcher-sub"></small></div>
+            <div class="cell"><span data-i18n="issues.title">Known issues</span><strong id="issue-count">—</strong><small id="issue-sub"></small></div>
+          </div>
+          <dl id="status-fields" class="extra" hidden></dl>
+          <ul id="issues" class="issues" hidden></ul>
         </div>
       </div>
     </section>
@@ -195,10 +197,10 @@
           <h2 data-i18n="join.title">Join the community</h2>
           <p class="big" data-i18n="join.text">Development news, testing and discussion happen on the WD2MP Discord server.</p>
           <a id="join-btn" class="btn btn-light" href="#" rel="noopener" hidden data-i18n="join.button">Join the Discord server</a>
-          <p id="join-missing" class="sub" data-i18n="join.noInvite">The invite link will be published here soon.</p>
+          <p id="join-missing" class="sub" data-i18n="join.noInvite">There is no public invite link: members request a one-time invite from the bot that expires within an hour, and invite people they know.</p>
         </div>
         <ol class="steps">
-          <li><h3 data-i18n="join.s1t">Join</h3><p data-i18n="join.s1">At first you only see the welcome and rules channels.</p></li>
+          <li><h3 data-i18n="join.s1t">Get an invite</h3><p data-i18n="join.s1">Ask someone from the community. Members request a one-time link from the bot; it works once and expires within an hour. After joining you only see the welcome and rules channels.</p></li>
           <li><h3 data-i18n="join.s2t">Verify</h3><p data-i18n="join.s2">Accept the rules. A reputation check looks at your account's age, avatar, Discord's spam flag and earlier moderation on the server.</p></li>
           <li><h3 data-i18n="join.s3t">You're in</h3><p data-i18n="join.s3">Established accounts get in right away. New or flagged accounts are approved by a moderator, usually within a few hours.</p></li>
         </ol>

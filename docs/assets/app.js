@@ -72,6 +72,9 @@
     'status.updated': 'Frissítve',
     'status.never': 'Az állapotot még nem tették közzé.',
     'goal.none': 'Még nincs bejelentve',
+    'goal.objectives': 'Fő célok',
+    'issues.none': 'Nincs',
+    'issues.open': 'nyitott hiba',
     'field.notes': 'Megjegyzés',
     'issues.title': 'Ismert hibák',
     'issues.empty': 'Jelenleg nincs listázott ismert hiba.',
@@ -93,9 +96,9 @@
     'join.title': 'Csatlakozz a közösséghez',
     'join.text': 'A fejlesztési hírek, a tesztelés és a beszélgetések a WD2MP Discord-szerverén zajlanak.',
     'join.button': 'Belépés a Discord-szerverre',
-    'join.noInvite': 'A meghívó link hamarosan itt lesz.',
-    'join.s1t': 'Belépés',
-    'join.s1': 'Először csak az üdvözlő és a szabályzat csatornákat látod.',
+    'join.noInvite': 'Nyilvános meghívó link nincs: a közösség tagjai egyszer használható, egy órán belül lejáró meghívót kérhetnek a bottól, és azzal hívhatnak meg.',
+    'join.s1t': 'Meghívó',
+    'join.s1': 'Kérj meghívót valakitől a közösségből. A tagok a bottól kérhetnek egyszer használható linket, ami egy órán belül lejár. Belépés után először csak az üdvözlő és a szabályzat csatornákat látod.',
     'join.s2t': 'Ellenőrzés',
     'join.s2': 'Elfogadod a szabályokat. Egy reputációs ellenőrzés megnézi a fiókod korát, profilképét, a Discord spam-jelölését és a korábbi moderálást a szerveren.',
     'join.s3t': 'Bent vagy',
@@ -126,6 +129,8 @@
     'status.updated': 'Updated',
     'status.never': 'The status has not been published yet.',
     'goal.none': 'Not announced yet',
+    'issues.none': 'None',
+    'issues.open': 'open',
     'field.notes': 'Notes',
     'issues.empty': 'No known issues are listed right now.',
     'rm.planned': 'Planned',
@@ -136,7 +141,6 @@
     'maint.title': 'Maintenance in progress',
   };
 
-  const ROWS = ['phase', 'sync_status', 'launcher_status', 'testing_status', 'notes'];
   const PAGE = 6;
   const EN = {};
   const state = { lang: 'en', data: null, filter: 'all', shown: PAGE };
@@ -234,38 +238,65 @@
     const d = state.data;
     const f = d?.status?.fields ?? {};
 
+    // Versions strip. Status fields that belong to a component are shown under its version.
+    const subs = { '#v-launcher': f.launcher_status, '#v-server': f.sync_status, '#v-client': f.testing_status };
     for (const [id, k] of [['#v-client', 'client_version'], ['#v-server', 'server_version'], ['#v-launcher', 'launcher_version']]) {
       const v = $(id);
       v.textContent = f[k] ?? t('status.na');
       v.classList.toggle('na', !f[k]);
+      $(`${id}-sub`).textContent = subs[id] ?? '';
     }
-    const rows = $('#status-fields');
-    rows.replaceChildren();
-    for (const k of ROWS.filter((k) => f[k])) rows.append(el('div', {}, el('dt', {}, t(`field.${k}`)), el('dd', {}, markdown(f[k]))));
-    rows.hidden = !rows.children.length;
+    const extra = $('#status-fields');
+    extra.replaceChildren();
+    for (const k of ['phase', 'notes'].filter((k) => f[k])) extra.append(el('div', {}, el('dt', {}, t(`field.${k}`)), el('dd', {}, markdown(f[k]))));
+    extra.hidden = !extra.children.length;
 
-    // Next milestone: first line is the title (a leading "Next milestone" label is dropped), the rest is Markdown.
+    const list = d?.knownIssues ?? [];
+    $('#issue-count').textContent = list.length ? String(list.length) : t('issues.none');
+    $('#issue-count').classList.toggle('na', !list.length);
+    $('#issue-sub').textContent = list.length ? t('issues.open') : '';
+    const issues = $('#issues');
+    issues.replaceChildren();
+    for (const i of list.slice(0, 8)) issues.append(el('li', {}, el('small', {}, i.component), i.title));
+    issues.hidden = !list.length;
+
+    // Next milestone: first line = title (a leading "Next milestone" label is dropped).
+    // Bullet points go to the objectives column; a line ending in ":" right before them is its label.
     const goal = (f.next_milestone ?? '').trim();
     const lines = goal.split('\n');
     const title = (lines.shift() ?? '').replace(/^\s*(next\s+milestone|következő\s+mérföldkő)\s*[:\-–—]?\s*/i, '').trim();
+    const items = [];
+    const text = [];
+    let label = '';
+    for (const raw of lines) {
+      const m = /^\s*[-*•]\s+(.*)$/.exec(raw);
+      if (m) { items.push(m[1].trim()); continue; }
+      text.push(raw);
+    }
+    if (items.length) {
+      // Find the "Key objectives:" style label (last non-empty text line before the first bullet).
+      const firstBullet = lines.findIndex((l) => /^\s*[-*•]\s+/.test(l));
+      for (let j = firstBullet - 1; j >= 0; j--) {
+        if (!lines[j].trim()) continue;
+        if (/:\s*$/.test(lines[j])) { label = lines[j].trim().replace(/:\s*$/, ''); text.splice(text.indexOf(lines[j]), 1); }
+        break;
+      }
+    }
     $('#goal').classList.toggle('empty-goal', !goal);
+    $('#goal').classList.toggle('single', !items.length);
     $('#goal-title').textContent = goal ? title || t('field.next_milestone') : t('goal.none');
-    $('#goal-body').replaceChildren(goal ? markdown(lines.join('\n').trim()) : '');
+    $('#goal-body').replaceChildren(goal ? markdown(text.join('\n').trim()) : '');
+    $('#goal-list').hidden = !items.length;
+    $('#goal-list-label').textContent = label || t('goal.objectives');
+    $('#goal-items').replaceChildren(...items.map((x) => el('li', {}, ...inline(x.replace(/\.$/, '')))));
     $('#status-updated').textContent = d?.status?.updatedAt ? `${t('status.updated')}: ${fmt(d.status.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}` : d ? t('status.never') : '';
-
     if (f.phase) $('#fact-phase').textContent = f.phase;
 
-    const issues = $('#issues');
-    issues.replaceChildren();
-    const list = d?.knownIssues ?? [];
-    if (!list.length) issues.append(el('li', { class: 'none' }, t('issues.empty')));
-    for (const i of list.slice(0, 8)) issues.append(el('li', {}, el('small', {}, i.component), i.title));
-
-    const items = d?.roadmap ?? [];
-    $('#milestones').hidden = !items.length;
+    const rmItems = d?.roadmap ?? [];
+    $('#milestones').hidden = !rmItems.length;
     const rm = $('#roadmap-list');
     rm.replaceChildren();
-    for (const m of items) {
+    for (const m of rmItems) {
       rm.append(el('li', {}, el('span', { class: `s ${m.status}` }, t(`rm.${m.status}`)),
         el('div', {}, el('strong', {}, m.title), m.description ? el('p', {}, m.description) : null)));
     }
