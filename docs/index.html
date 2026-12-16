@@ -27,6 +27,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#progress" data-i18n="nav.progress">Progress</a>
+      <a href="#status" data-i18n="nav.status">Status</a>
       <a href="#log" data-i18n="nav.log">Dev log</a>
       <a href="#join" data-i18n="nav.community">Community</a>
     </nav>
@@ -122,8 +123,37 @@
 
     <div id="maintenance" class="maint" hidden></div>
 
+    <section id="status" class="band status">
+      <div class="wrap">
+        <div class="status-head">
+          <h2 data-i18n="status.title">Project status</h2>
+          <p class="sub" id="status-updated"></p>
+        </div>
+        <div class="status-grid">
+          <div>
+            <div class="versions">
+              <div class="ver"><span data-i18n="field.client_version">Client</span><strong id="v-client">—</strong></div>
+              <div class="ver"><span data-i18n="field.server_version">Server</span><strong id="v-server">—</strong></div>
+              <div class="ver"><span data-i18n="field.launcher_version">Launcher</span><strong id="v-launcher">—</strong></div>
+            </div>
+            <dl id="status-fields" class="rows"></dl>
+            <div class="issues-box">
+              <h3 data-i18n="issues.title">Known issues</h3>
+              <ul id="issues" class="issues"></ul>
+            </div>
+          </div>
+          <article class="goal" id="goal">
+            <span class="goal-label" data-i18n="field.next_milestone">Next milestone</span>
+            <h3 id="goal-title"></h3>
+            <div id="goal-body" class="body"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
     <section id="log" class="band log">
-      <div class="wrap log-grid">
+      <div class="wrap log-wrap">
         <div class="log-main">
           <div class="log-head">
             <h2 data-i18n="log.title">Development log</h2>
@@ -140,16 +170,6 @@
           <p class="sub small" data-i18n="log.hint">Posts are published here automatically from the WD2MP Discord server, in the language they were written in.</p>
         </div>
 
-        <aside class="log-side">
-          <section aria-labelledby="status-title">
-            <h3 id="status-title" data-i18n="status.title">Project status</h3>
-            <dl id="status-fields" class="kv"></dl>
-          </section>
-          <section aria-labelledby="issues-title">
-            <h3 id="issues-title" data-i18n="issues.title">Known issues</h3>
-            <ul id="issues" class="issues"></ul>
-          </section>
-        </aside>
       </div>
     </section>
 

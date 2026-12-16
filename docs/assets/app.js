@@ -5,6 +5,7 @@
   const HU = {
     'nav.about': 'A projekt',
     'nav.progress': 'Haladás',
+    'nav.status': 'Állapot',
     'nav.log': 'Fejlesztési napló',
     'nav.community': 'Közösség',
     'hero.pill': 'Korai fejlesztés · még nincs játszható kiadás',
@@ -67,7 +68,10 @@
     'field.sync_status': 'Szinkron',
     'field.launcher_status': 'Indító állapota',
     'field.testing_status': 'Tesztelés',
-    'field.next_milestone': 'Következő cél',
+    'field.next_milestone': 'Következő mérföldkő',
+    'status.updated': 'Frissítve',
+    'status.never': 'Az állapotot még nem tették közzé.',
+    'goal.none': 'Még nincs bejelentve',
     'field.notes': 'Megjegyzés',
     'issues.title': 'Ismert hibák',
     'issues.empty': 'Jelenleg nincs listázott ismert hiba.',
@@ -119,7 +123,9 @@
     'field.sync_status': 'Sync',
     'field.launcher_status': 'Launcher status',
     'field.testing_status': 'Testing',
-    'field.next_milestone': 'Next goal',
+    'status.updated': 'Updated',
+    'status.never': 'The status has not been published yet.',
+    'goal.none': 'Not announced yet',
     'field.notes': 'Notes',
     'issues.empty': 'No known issues are listed right now.',
     'rm.planned': 'Planned',
@@ -130,8 +136,7 @@
     'maint.title': 'Maintenance in progress',
   };
 
-  const STATUS_ORDER = ['phase', 'client_version', 'server_version', 'launcher_version', 'sync_status', 'launcher_status', 'testing_status', 'next_milestone', 'notes'];
-  const ALWAYS = ['client_version', 'server_version', 'next_milestone'];
+  const ROWS = ['phase', 'sync_status', 'launcher_status', 'testing_status', 'notes'];
   const PAGE = 6;
   const EN = {};
   const state = { lang: 'en', data: null, filter: 'all', shown: PAGE };
@@ -229,11 +234,25 @@
     const d = state.data;
     const f = d?.status?.fields ?? {};
 
-    const kv = $('#status-fields');
-    kv.replaceChildren();
-    for (const k of STATUS_ORDER.filter((k) => f[k] || ALWAYS.includes(k))) {
-      kv.append(el('dt', {}, t(`field.${k}`)), el('dd', { class: f[k] ? null : 'na' }, f[k] ?? t('status.na')));
+    for (const [id, k] of [['#v-client', 'client_version'], ['#v-server', 'server_version'], ['#v-launcher', 'launcher_version']]) {
+      const v = $(id);
+      v.textContent = f[k] ?? t('status.na');
+      v.classList.toggle('na', !f[k]);
     }
+    const rows = $('#status-fields');
+    rows.replaceChildren();
+    for (const k of ROWS.filter((k) => f[k])) rows.append(el('div', {}, el('dt', {}, t(`field.${k}`)), el('dd', {}, markdown(f[k]))));
+    rows.hidden = !rows.children.length;
+
+    // Next milestone: first line is the title (a leading "Next milestone" label is dropped), the rest is Markdown.
+    const goal = (f.next_milestone ?? '').trim();
+    const lines = goal.split('\n');
+    const title = (lines.shift() ?? '').replace(/^\s*(next\s+milestone|következő\s+mérföldkő)\s*[:\-–—]?\s*/i, '').trim();
+    $('#goal').classList.toggle('empty-goal', !goal);
+    $('#goal-title').textContent = goal ? title || t('field.next_milestone') : t('goal.none');
+    $('#goal-body').replaceChildren(goal ? markdown(lines.join('\n').trim()) : '');
+    $('#status-updated').textContent = d?.status?.updatedAt ? `${t('status.updated')}: ${fmt(d.status.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}` : d ? t('status.never') : '';
+
     if (f.phase) $('#fact-phase').textContent = f.phase;
 
     const issues = $('#issues');
