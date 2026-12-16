@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": 1797459740506,
+  "updatedAt": 1797459938965,
   "discord": {
     "invite": null,
     "memberCount": 3
@@ -13,9 +13,12 @@
   "status": {
     "fields": {
       "client_version": "0.0.1",
+      "launcher_status": "0.1.0",
+      "launcher_version": "0.1.0",
+      "next_milestone": "**Next Milestone — Client-to-Client Multiplayer Synchronization**\n\nOur next goal is to enable two independent WD2MP clients to connect to the same server, detect and see each other, and play together in a shared world.\n\nKey objectives:\n- Player detection and spawning.\n- Position, rotation, and animation synchronization.\n- Basic player interactions.\n- Stable network communication.\n\nThe goal is to achieve our first functional multiplayer session.",
       "server_version": "0.2.2"
     },
-    "updatedAt": 1797459740506
+    "updatedAt": 1797459938965
   },
   "roadmap": [],
   "knownIssues": [],
