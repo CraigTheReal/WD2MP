@@ -2,6 +2,8 @@
 
 Szeretném, ha a Watch Dogs 2 San Franciscójában egy baráti társaság saját szervert indíthatna, és maga dönthetné el, hogyan játszik. Az egyik szerveren elég lehet közösen bejárni a várost. Egy másikon a közösség saját szabályokat, feladatokat és szerepjátékos rendszereket építhetne.
 
+🌐 **Weboldal (fejlesztési napló, állapot, ütemterv):** https://craigthereal.github.io/WD2MP/
+
 A **WD2MP** egy független, közösségi multiplayer platform terve. Az ötletet a FiveM, az MTA és a SA-MP közösségi szerverei inspirálták.
 
 > [!IMPORTANT]

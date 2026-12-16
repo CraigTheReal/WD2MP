@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WD2MP · Watch Dogs 2 Multiplayer</title>
+  <meta name="description" content="WD2MP is an independent, community-made multiplayer platform project for Watch Dogs 2. Development log, status and roadmap.">
+  <meta property="og:title" content="WD2MP · Watch Dogs 2 Multiplayer">
+  <meta property="og:description" content="An independent community multiplayer project for Watch Dogs 2. Development log, status and roadmap.">
+  <meta property="og:image" content="https://craigthereal.github.io/WD2MP/assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#2b333b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="WD2MP">
+      <img src="assets/logo-128.png" alt="" width="34" height="34">
+      <span>WD2MP</span>
+    </a>
+    <nav class="nav">
+      <a href="#log" data-i18n="nav.log">Dev log</a>
+      <a href="#status" data-i18n="nav.status">Status</a>
+      <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+      <a href="#community" data-i18n="nav.community">Community</a>
+      <a href="https://github.com/CraigTheReal/WD2MP" rel="noopener">GitHub</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="hu">HU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero panel">
+      <div class="hero-text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Independent community project</p>
+        <h1>Watch Dogs 2 Multiplayer</h1>
+        <p class="lead" data-i18n="hero.lead">A group of friends should be able to start their own server in Watch Dogs 2's San Francisco and decide for themselves how they play. On one server it may be enough to explore the city together. On another, the community could build its own rules, jobs and roleplay systems.</p>
+        <p class="notice" data-i18n="hero.notice">The project is in early development. The server's networking was tested with simulated clients; shared play between two real Watch Dogs 2 clients has not been confirmed yet. There is no downloadable, playable release.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#community" data-i18n="hero.join">Join the community</a>
+          <a class="btn" href="#log" data-i18n="hero.read">Read the dev log</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <img src="assets/logo-256.png" alt="WD2MP logo" width="168" height="168">
+        <dl class="facts">
+          <div><dt data-i18n="facts.phase">Phase</dt><dd id="fact-phase" data-i18n="facts.phaseDefault">Early development</dd></div>
+          <div><dt data-i18n="facts.release">Playable release</dt><dd data-i18n="facts.releaseValue">Not yet</dd></div>
+          <div><dt data-i18n="facts.members">Discord members</dt><dd id="fact-members">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div id="maintenance" class="panel banner" hidden></div>
+
+    <div class="grid">
+      <section id="log" class="panel feed" aria-labelledby="log-title">
+        <div class="panel-head">
+          <h2 id="log-title" data-i18n="log.title">Development log</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-filter="all" class="active" data-i18n="log.all">All</button>
+            <button type="button" role="tab" data-filter="devupdate" data-i18n="log.devupdate">Updates</button>
+            <button type="button" role="tab" data-filter="changelog" data-i18n="log.changelog">Changelogs</button>
+            <button type="button" role="tab" data-filter="release" data-i18n="log.release">Releases</button>
+            <button type="button" role="tab" data-filter="announcement" data-i18n="log.announcement">News</button>
+          </div>
+        </div>
+        <p class="hint" data-i18n="log.hint">Posts are published here automatically from the WD2MP Discord server. They appear in the language they were written in.</p>
+        <div id="posts" class="posts"><p class="empty" data-i18n="common.loading">Loading…</p></div>
+        <button type="button" id="more" class="btn btn-small" hidden data-i18n="log.more">Show more</button>
+      </section>
+
+      <aside class="side">
+        <section id="status" class="panel" aria-labelledby="status-title">
+          <h2 id="status-title" data-i18n="status.title">Project status</h2>
+          <dl id="status-fields" class="kv"></dl>
+          <p class="hint" id="status-updated"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="issues-title">
+          <h2 id="issues-title" data-i18n="issues.title">Known issues</h2>
+          <ul id="issues" class="issues"></ul>
+        </section>
+
+        <section id="community" class="panel community" aria-labelledby="community-title">
+          <h2 id="community-title" data-i18n="community.title">Discord community</h2>
+          <p data-i18n="community.text">Development news, testing and discussion happen on the WD2MP Discord server.</p>
+          <h3 data-i18n="community.howTitle">How joining works</h3>
+          <ol class="steps">
+            <li data-i18n="community.step1">After joining you only see the welcome and rules channels.</li>
+            <li data-i18n="community.step2">Press Verify and accept the rules. A reputation check looks at your account (age, avatar, Discord's spam flag, earlier moderation on this server).</li>
+            <li data-i18n="community.step3">Established accounts get in right away. New or flagged accounts are approved by a moderator, usually within a few hours.</li>
+          </ol>
+          <a id="join" class="btn btn-primary btn-block" href="#" rel="noopener" hidden data-i18n="community.join">Join the Discord server</a>
+          <p id="join-missing" class="hint" data-i18n="community.noInvite">The invite link will be published here soon.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel" aria-labelledby="areas-title">
+      <h2 id="areas-title" data-i18n="areas.title">Where development stands</h2>
+      <div class="areas">
+        <div class="area"><h3 data-i18n="areas.server">Dedicated server</h3><p data-i18n="areas.serverText">Starts on its own. Name, port and player limit can be configured. The player list can be queried from the console.</p></div>
+        <div class="area"><h3 data-i18n="areas.network">Networking</h3><p data-i18n="areas.networkText">Works with test clients: connecting, unique id assignment, forwarding position and rotation, and detecting dropped connections.</p></div>
+        <div class="area"><h3 data-i18n="areas.client">Game client &amp; launcher</h3><p data-i18n="areas.clientText">The first prototype is done. Accurate tracking of in-game position and view direction still has to be verified.</p></div>
+        <div class="area"><h3 data-i18n="areas.shared">Shared world</h3><p data-i18n="areas.sharedText">Showing and moving the other player's character is still to be solved.</p></div>
+      </div>
+      <p class="hint" data-i18n="areas.note">This overview is written by hand. No progress percentages are shown, because they would only be guesses.</p>
+    </section>
+
+    <div class="grid grid-even">
+      <section class="panel" aria-labelledby="milestone-title">
+        <h2 id="milestone-title" data-i18n="milestone.title">The first milestone</h2>
+        <p data-i18n="milestone.p1">In the first test, two players connect to the same server and meet in the city. When one of them walks across the street, stops and turns back, the other must see exactly that. When someone leaves, their character disappears; after reconnecting it appears only once.</p>
+        <p data-i18n="milestone.p2">The test counts as a success when movement and turning can be followed in both directions, leaving and rejoining work, and two real clients can play together stably for at least 15 minutes.</p>
+      </section>
+      <section class="panel" aria-labelledby="next-title">
+        <h2 id="next-title" data-i18n="next.title">Where it goes next</h2>
+        <ul class="plain">
+          <li><strong data-i18n="next.smoothT">Smooth movement.</strong> <span data-i18n="next.smooth">Movement has to look natural between two server updates, even with changing network latency.</span></li>
+          <li><strong data-i18n="next.vehiclesT">Shared vehicles.</strong> <span data-i18n="next.vehicles">From getting in to passenger seats, every participant should see the same thing.</span></li>
+          <li><strong data-i18n="next.modesT">Custom game modes.</strong> <span data-i18n="next.modes">Server creators could add jobs, missions or roleplay features with Lua scripts.</span></li>
+          <li><strong data-i18n="next.playersT">More players.</strong> <span data-i18n="next.players">The player count will be raised step by step while measuring latency, bandwidth and server load.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="roadmap" class="panel" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title" data-i18n="roadmap.title">Roadmap</h2>
+      <p class="hint" data-i18n="roadmap.hint">Milestones in planned order. Dates are not promised.</p>
+      <ol id="roadmap-list" class="roadmap"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer.disclaimer">WD2MP is an independent fan project and has no official connection to Ubisoft. Using it will require a legitimately obtained copy of Watch Dogs 2. The project does not distribute game files and does not support bypassing copy protection, anti-cheat or license checks.</p>
+    <p class="hint"><span data-i18n="footer.updated">Data updated</span>: <span id="updated">—</span> · <a href="https://github.com/CraigTheReal/WD2MP/issues" rel="noopener" data-i18n="footer.ideas">Ideas &amp; feedback</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "updatedAt": 0,
+  "discord": { "invite": null, "memberCount": null },
+  "maintenance": { "active": false, "message": null, "since": null },
+  "status": { "fields": {}, "updatedAt": null },
+  "roadmap": [],
+  "knownIssues": [],
+  "posts": []
+}
