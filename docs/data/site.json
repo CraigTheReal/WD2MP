@@ -3,7 +3,8 @@
   "updatedAt": 1797460276407,
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
-    "memberCount": 3
+    "memberCount": 3,
+    "supporter": false
   },
   "maintenance": {
     "active": false,
