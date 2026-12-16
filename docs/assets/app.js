@@ -10,14 +10,14 @@
     'nav.community': 'Közösség',
     'nav.support': 'Támogatás',
     'support.title': 'Támogasd a WD2MP-t',
-    'support.text': 'A WD2MP szabadidőben készül. Ha szeretnéd segíteni a projektet, támogató lehetsz, és ezzel azonnal bejutsz a Discord-szerverre is.',
-    'support.button': 'Támogató leszek',
-    'support.how': 'A gomb megnyitja a Discord-előteret. Ott válaszd a támogatói tagságot (Supporter membership); a vásárlás után a hozzáférés automatikusan megnyílik.',
-    'support.soon': 'A támogatói tagság hamarosan elérhető lesz.',
+    'support.text': 'A WD2MP szabadidőben készül. Ha segítenél, megvásárolhatod a hozzáférést: ezzel a fejlesztést támogatod, és azonnal bejutsz a Discord-szerverre.',
+    'support.button': 'Hozzáférés vásárlása',
+    'support.how': 'Fizess PayPallal vagy bankkártyával. Utána kapcsold össze a Discord-fiókodat az oldalon, nyisd meg a Discord-előteret, és a hozzáférés automatikusan megnyílik.',
+    'support.soon': 'A hozzáférés vásárlása hamarosan elérhető lesz. Addig kérj baráti kódot egy tagtól.',
     'support.p1t': 'Azonnali belépés',
-    'support.p1': 'A támogatók automatikusan bejutnak a Discord-szerverre, meghívó nélkül.',
-    'support.p2t': 'Fizetés a Discordon keresztül',
-    'support.p2': 'A fizetést és a számlát a Discord intézi. A projekt soha nem látja a kártyaadataidat.',
+    'support.p1': 'Automatikusan bejutsz a Discord-szerverre, kód nélkül.',
+    'support.p2t': 'PayPal vagy bankkártya',
+    'support.p2': 'A fizetést a fizetési szolgáltató intézi. A projekt soha nem látja a kártyaadataidat.',
     'support.p3t': 'Nem pay-to-win',
     'support.p3': 'A támogatás a fejlesztést segíti. Nem vásárol előnyt a játékban vagy a szervereken.',
     'hero.pill': 'Korai fejlesztés · még nincs játszható kiadás',
@@ -106,15 +106,15 @@
     'rm.done': 'Kész',
     'rm.on-hold': 'Szünetel',
     'join.title': 'Csatlakozz a közösséghez',
-    'join.text': 'A fejlesztési hírek, a tesztelés és a beszélgetések a WD2MP Discord-szerverén zajlanak. A trollok és a spamfiókok kiszűrésére csak meghívóval lehet belépni.',
+    'join.text': 'A fejlesztési hírek, a tesztelés és a beszélgetések a WD2MP Discord-szerverén zajlanak. A trollok és a spamfiókok kiszűrésére az előtérből csak hozzáférési kóddal lehet továbbjutni.',
     'join.button': 'A Discord-előtér megnyitása',
-    'join.noInvite': 'Jelenleg nincs nyilvános link. Kérj egyszer használható meghívót valakitől a közösségből.',
-    'join.s1t': 'Meghívó egy tagtól',
-    'join.s1': 'A tagok a bottól kérhetnek egyszer használható linket, ami egy órán belül lejár. Belépés után egy reputációs ellenőrzés megnézi a fiókodat.',
-    'join.s2t': 'Vagy támogatói tagság',
-    'join.s2': 'Nyisd meg az előteret, és vegyél támogatói tagságot a Discordon belül. A fizetést a Discord intézi, a hozzáférést automatikusan megkapod.',
-    'join.s3t': 'Verify gomb',
-    'join.s3': 'Fogadd el a szabályokat, és megnyílik a szerver. Addig az előtérben csak az üdvözlő és a szabályzat csatornák látszanak.',
+    'join.noInvite': 'Az előtér linkje hamarosan itt lesz.',
+    'join.s1t': 'Szerezz kódot',
+    'join.s1': 'Kérj baráti kódot (WD2-XXXX-XXXX) egy tagtól. A tagok a bottól kérhetnek ilyet. Vagy vásárold meg a hozzáférést.',
+    'join.s2t': 'Nyisd meg az előteret',
+    'join.s2': 'Vendégként látod az üdvözlő csatornát, a szabályzatot és a fejlesztési naplókat. Az előtérben senki nem tud írni.',
+    'join.s3t': 'Írd be a kódot',
+    'join.s3': 'Illeszd be a kódot az #enter-code szobában. A szerver megnyílik; az új fiókokat előbb egy moderátor hagyja jóvá.',
     'maint.title': 'Karbantartás folyamatban',
     'footer.disclaimer': 'A WD2MP független rajongói projekt, nincs hivatalos kapcsolata az Ubisofttal. A használathoz a Watch Dogs 2 jogszerűen beszerzett példányára lesz szükség. A projekt nem terjeszt játékfájlokat, és nem támogatja a másolásvédelem, a csalás elleni védelem vagy a licencellenőrzés megkerülését.',
     'footer.ideas': 'Ötletek és visszajelzések',
@@ -325,11 +325,11 @@
     if (invite) btn.href = invite;
     for (const a of document.querySelectorAll('a[href="#join"]')) if (invite && a.classList.contains('btn-nav')) a.href = invite;
 
-    const canSupport = Boolean(d?.discord?.supporter && invite);
-    $('#support-btn').hidden = !canSupport;
-    $('#support-how').hidden = !canSupport;
-    $('#support-soon').hidden = canSupport;
-    if (canSupport) $('#support-btn').href = invite;
+    const shop = d?.discord?.shop || (d?.discord?.supporter ? invite : null);
+    $('#support-btn').hidden = !shop;
+    $('#support-how').hidden = !shop;
+    $('#support-soon').hidden = Boolean(shop);
+    if (shop) $('#support-btn').href = shop;
 
     const n = d?.discord?.memberCount;
     $('#fact-members').textContent = typeof n === 'number' ? new Intl.NumberFormat(locale()).format(n) : '—';
