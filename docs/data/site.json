@@ -1,9 +1,22 @@
 {
   "schema": 1,
-  "updatedAt": 0,
-  "discord": { "invite": null, "memberCount": null },
-  "maintenance": { "active": false, "message": null, "since": null },
-  "status": { "fields": {}, "updatedAt": null },
+  "updatedAt": 1797459740506,
+  "discord": {
+    "invite": null,
+    "memberCount": 3
+  },
+  "maintenance": {
+    "active": false,
+    "message": null,
+    "since": null
+  },
+  "status": {
+    "fields": {
+      "client_version": "0.0.1",
+      "server_version": "0.2.2"
+    },
+    "updatedAt": 1797459740506
+  },
   "roadmap": [],
   "knownIssues": [],
   "posts": []
