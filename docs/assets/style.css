@@ -263,6 +263,22 @@ p { margin: 0 0 12px; }
 .rm .s.done, .rm .s.in-progress, .rm .s.testing { color: var(--ink); }
 .rm p { color: var(--soft); margin: 4px 0 0; font-size: 15px; }
 
+/* ---------------------------------------------------------------- support */
+
+.support { background: var(--deep); }
+.support-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.support .big { margin-bottom: 26px; }
+.support .sub { margin-top: 14px; font-size: 15px; max-width: 52ch; }
+.perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.perks li { position: relative; padding: 18px 0 18px 40px; border-top: 1px solid var(--line); }
+.perks li:last-child { border-bottom: 1px solid var(--line); }
+.perks li::before {
+  content: ""; position: absolute; left: 4px; top: 23px; width: 14px; height: 8px;
+  border-left: 2px solid var(--light); border-bottom: 2px solid var(--light); transform: rotate(-45deg);
+}
+.perks h3 { margin-bottom: 4px; }
+.perks p { color: var(--soft); margin: 0; font-size: 15px; }
+
 /* ---------------------------------------------------------------- join */
 
 .join {
@@ -298,7 +314,7 @@ p { margin: 0 0 12px; }
   .cell:nth-child(3) { border-left: 0; }
   .cell:nth-child(n+3) { border-top: 1px solid var(--line); }
   .track li:nth-child(2)::before { display: none; }
-  .two, .join-inner, .milestone-inner, .goal { grid-template-columns: minmax(0, 1fr); }
+  .two, .join-inner, .milestone-inner, .goal, .support-inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .links { display: none; }

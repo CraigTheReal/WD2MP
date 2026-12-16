@@ -8,6 +8,18 @@
     'nav.status': 'Állapot',
     'nav.log': 'Fejlesztési napló',
     'nav.community': 'Közösség',
+    'nav.support': 'Támogatás',
+    'support.title': 'Támogasd a WD2MP-t',
+    'support.text': 'A WD2MP szabadidőben készül. Ha szeretnéd segíteni a projektet, támogató lehetsz, és ezzel azonnal bejutsz a Discord-szerverre is.',
+    'support.button': 'Támogató leszek',
+    'support.how': 'A gomb megnyitja a Discord-előteret. Ott válaszd a támogatói tagságot (Supporter membership); a vásárlás után a hozzáférés automatikusan megnyílik.',
+    'support.soon': 'A támogatói tagság hamarosan elérhető lesz.',
+    'support.p1t': 'Azonnali belépés',
+    'support.p1': 'A támogatók automatikusan bejutnak a Discord-szerverre, meghívó nélkül.',
+    'support.p2t': 'Fizetés a Discordon keresztül',
+    'support.p2': 'A fizetést és a számlát a Discord intézi. A projekt soha nem látja a kártyaadataidat.',
+    'support.p3t': 'Nem pay-to-win',
+    'support.p3': 'A támogatás a fejlesztést segíti. Nem vásárol előnyt a játékban vagy a szervereken.',
     'hero.pill': 'Korai fejlesztés · még nincs játszható kiadás',
     'hero.lead': 'Közösségi szerverek a Watch Dogs 2 San Franciscójában, ahol a szerver gazdái döntik el, hogyan játszanak.',
     'hero.join': 'Csatlakozás a Discordhoz',
@@ -312,6 +324,12 @@
     $('#join-missing').hidden = Boolean(invite);
     if (invite) btn.href = invite;
     for (const a of document.querySelectorAll('a[href="#join"]')) if (invite && a.classList.contains('btn-nav')) a.href = invite;
+
+    const canSupport = Boolean(d?.discord?.supporter && invite);
+    $('#support-btn').hidden = !canSupport;
+    $('#support-how').hidden = !canSupport;
+    $('#support-soon').hidden = canSupport;
+    if (canSupport) $('#support-btn').href = invite;
 
     const n = d?.discord?.memberCount;
     $('#fact-members').textContent = typeof n === 'number' ? new Intl.NumberFormat(locale()).format(n) : '—';
