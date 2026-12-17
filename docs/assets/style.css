@@ -109,6 +109,8 @@ p { margin: 0 0 12px; }
 }
 .hero-inner { width: 100%; max-width: 1240px; margin: 0 auto; }
 .hero h1 { max-width: 12ch; }
+.hero h1.hero-logo { max-width: none; line-height: 0; }
+.hero-logo img { display: block; width: clamp(280px, 46vw, 620px); height: auto; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45)); }
 .hero-lead { font-size: clamp(18px, 1.9vw, 22px); color: var(--soft); max-width: 34ch; margin: 22px 0 30px; line-height: 1.5; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .pill {

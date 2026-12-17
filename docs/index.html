@@ -9,13 +9,18 @@
   <meta property="og:description" content="An independent community multiplayer project for Watch Dogs 2. Development log, status and roadmap.">
   <meta property="og:image" content="https://craigthereal.github.io/WD2MP/assets/og.jpg">
   <meta property="og:type" content="website">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WD2MP · Watch Dogs 2 Multiplayer logo over San Francisco">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#161c1e">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero.webp" as="image">
-  <link rel="stylesheet" href="assets/style.css?v=7e2bd659">
+  <link rel="preload" href="assets/logo-long.webp" as="image">
+  <link rel="stylesheet" href="assets/style.css?v=d089c284">
   <script src="assets/app.js?v=ac0c64d1" defer></script>
 </head>
 <body>
@@ -46,7 +51,7 @@
     <section class="hero">
       <div class="hero-inner">
         <p class="pill"><span class="dot"></span><span data-i18n="hero.pill">Early development · no playable release yet</span></p>
-        <h1>Watch Dogs 2<br>Multiplayer</h1>
+        <h1 class="hero-logo"><img src="assets/logo-long.webp" alt="WD2MP · Watch Dogs 2 Multiplayer" width="1400" height="332" fetchpriority="high"></h1>
         <p class="hero-lead" data-i18n="hero.lead">Community servers in Watch Dogs 2's San Francisco, where the people who run them decide how to play.</p>
         <div class="actions">
           <a class="btn btn-light" href="#join" data-i18n="hero.join">Join the Discord</a>

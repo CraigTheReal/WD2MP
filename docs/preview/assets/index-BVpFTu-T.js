@@ -21,7 +21,7 @@
       <button type="button" class="toast-close" aria-label="Dismiss notification">${T.close}</button>
       <span class="toast-timer" aria-hidden="true"></span>`,this.host.append(n);this.host.childElementCount>P;)this.host.firstElementChild?.remove();let r=N,i=performance.now(),a=window.setTimeout(()=>this.dismiss(n),r);n.addEventListener(`mouseenter`,()=>{window.clearTimeout(a),r-=performance.now()-i}),n.addEventListener(`mouseleave`,()=>{i=performance.now(),a=window.setTimeout(()=>this.dismiss(n),Math.max(400,r))}),n.querySelector(`.toast-close`).addEventListener(`click`,()=>{window.clearTimeout(a),this.dismiss(n)})}dismiss(e){e.isConnected&&!e.classList.contains(`leaving`)&&(e.classList.add(`leaving`),window.setTimeout(()=>e.remove(),160))}},I=class{d;log=new f;settings;servers=[];query=``;modes=new Set;openId=null;loading=!1;loadedOnce=!1;refreshAbort=null;openMenu=null;console;notifier;library;favoritesOnly=!1;view=`home`;featuredId=null;constructor(e){this.d=e,this.settings=v(e.platform.storage),this.library=o(e.platform.storage)}start(){let e=performance.now();this.log.add(`client`,`Initializing WD2MP v${this.d.version} (${this.d.platform.label})…`),this.renderShell(),this.console=new j({log:this.log,version:this.d.version,height:this.settings.consoleHeight,autoScroll:this.settings.autoScroll,onHeightChange:e=>this.updateSettings({consoleHeight:e}),onAutoScrollChange:e=>{this.updateSettings({autoScroll:e}),this.syncSettingsMenu()},onRefresh:()=>void this.refreshServers(`console`),onOpenChange:e=>{C(`#btn-console`,this.d.root).setAttribute(`aria-expanded`,String(e))}}),document.body.append(this.console.el),this.bindGlobalKeys(),this.applyMotion(),this.log.add(`client`,`Game is not required — this build never launches or modifies the game.`),this.log.add(`client`,`Server directory: ${this.d.servers.label}; release notes: ${this.d.releaseNotes.label}`),this.loadReleaseNotes(),this.refreshServers(`startup`).then(()=>{this.log.add(`client`,`Launcher initialized in ${((performance.now()-e)/1e3).toFixed(2)} s`)}),this.settings.openConsoleOnStart&&this.console.show()}renderShell(){let e=this.d.root;e.className=`app`,e.innerHTML=`
       <header class="topbar">
-        <div class="brand">${D}<span class="brand-text">WD2<b>MP</b></span></div>
+        <div class="brand"><img class="brand-logo" src="brand/wd2mp-logo-long.webp" alt="WD2MP · Watch Dogs 2 Multiplayer" width="160" height="38" decoding="async" /></div>
         <nav class="top-links" aria-label="Community links (demo)">
           <button type="button" class="top-link" data-demo="Website">WD2MP.net</button>
           <button type="button" class="top-link" data-demo="Forum">Forum</button>
@@ -71,6 +71,7 @@
               <div class="featured-card" id="featured" aria-live="polite"></div>
               <div class="featured-strip" id="featured-strip" aria-label="Choose a featured server"></div>
             </section>
+            <div class="home-logo"><img src="brand/wd2mp-logo-long.webp" alt="" width="1040" height="247" decoding="async" /></div>
             <div class="home-bottom">
               <button type="button" class="tile spot-card" id="spotlight" hidden></button>
               <button type="button" class="tile create-card" data-demo="Host a server">

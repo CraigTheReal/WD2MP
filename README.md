@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo-long.png" alt="WD2MP · Watch Dogs 2 Multiplayer" width="640"></p>
+
 # WD2MP · Watch Dogs 2 Multiplayer
 
 Szeretném, ha a Watch Dogs 2 San Franciscójában egy baráti társaság saját szervert indíthatna, és maga dönthetné el, hogyan játszik. Az egyik szerveren elég lehet közösen bejárni a várost. Egy másikon a közösség saját szabályokat, feladatokat és szerepjátékos rendszereket építhetne.
