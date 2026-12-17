@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updatedAt": 1797492057177,
+  "updatedAt": 1797494837675,
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
-    "memberCount": 4,
-    "supporter": true,
-    "shop": "https://ko-fi.com/wd2mp/shop"
+    "memberCount": 5,
+    "supporter": false,
+    "shop": null
   },
   "maintenance": {
     "active": false,
@@ -94,6 +94,28 @@
     }
   ],
   "posts": [
+    {
+      "id": 11,
+      "kind": "announcement",
+      "title": "Next up: WD2MP client to client",
+      "body": "The launcher and the website have a new graffiti look. Now the work moves back to multiplayer: the **next changelog will be about WD2MP client to client**.\n\n**The goal**\nTwo real Watch Dogs 2 clients join the same server and see each other in San Francisco. When one walks across the street, stops and turns back, the other sees exactly that.\n\n**What we are working on**\n- Detecting and spawning the other player\n- Syncing position, rotation and animation\n- Basic player interactions\n- Stable network communication\n- At least 15 minutes of stable play together\n\n**Where it stands today**\nThe server and its networking work with simulated test clients. Showing and moving the other player's character in the game is not solved yet, so there is no date. The changelog comes when there is real progress to show.\n\nA closed alpha for Discord members is planned after this milestone.",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797494837675
+    },
+    {
+      "id": 10,
+      "kind": "changelog",
+      "title": "Launcher & website: graffiti redesign",
+      "body": "- New graffiti look for the launcher and the website: dark panels, magenta spray-paint frames, yellow Play / Connect buttons and bold condensed headings\n- Custom WD2MP icon set and street-art details (splatters, brush strokes, drips) instead of generic icons\n- Launcher: new top navigation (Home / Servers), a loading screen while the server list loads, clear error and empty states, and better fit on small windows\n- Demo data is now clearly marked in the launcher (\"Demo data\" tags, \"mock data\" in the status bar)\n- Website: same style, client preview updated to the new launcher\n- Under the hood nothing changed: the launcher is still an offline demo with sample servers. It does not start the game or connect to real servers yet\n\n**Next changelog:** WD2MP client to client — two real Watch Dogs 2 clients on the same server, seeing each other in San Francisco. No date yet.",
+      "component": "Launcher & website",
+      "version": null,
+      "url": "https://craigthereal.github.io/WD2MP/assets/launcher-graffiti.webp",
+      "author": "WD2MP Team",
+      "createdAt": 1797494837674
+    },
     {
       "id": 9,
       "kind": "changelog",
