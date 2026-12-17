@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": 1797468499087,
+  "updatedAt": 1797489599232,
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
     "memberCount": 4,
@@ -15,16 +15,162 @@
   "status": {
     "fields": {
       "client_version": "0.0.1",
-      "launcher_status": "Demo version available",
+      "launcher_status": "Offline UI demo; does not start the game yet",
       "launcher_version": "0.1.0",
-      "next_milestone": "Next Milestone Client-to-Client Multiplayer Synchronization\n\nOur next goal is to enable two independent WD2MP clients to connect to the same server, detect and see each other, and play together in a shared world.\n\nKey objectives:\n- Player detection and spawning.\n- Position, rotation, and animation synchronization.\n- Basic player interactions.\n- Stable network communication.\nThe goal is to achieve our first functional multiplayer session",
-      "server_version": "0.2.2"
+      "next_milestone": "Two real clients, one city\nTwo WD2MP clients join the same server, see each other and play together in San Francisco.\n\nKey objectives:\n- Player detection and spawning\n- Position, rotation and animation sync\n- Basic player interactions\n- Stable network communication\n- At least 15 minutes of stable play",
+      "notes": "No playable release yet. Follow #roadmap and #changelog for progress.",
+      "phase": "Early development",
+      "server_version": "0.2.2",
+      "sync_status": "Works with test clients; not yet with two real game clients",
+      "testing_status": "Internal only, no public test builds yet"
     },
-    "updatedAt": 1797460276407
+    "updatedAt": 1797488632458
   },
-  "roadmap": [],
-  "knownIssues": [],
+  "roadmap": [
+    {
+      "id": 1,
+      "title": "Dedicated server",
+      "description": "Starts on its own. Name, port and player limit are configurable; the player list can be queried from the console.",
+      "status": "done",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 2,
+      "title": "Networking foundation",
+      "description": "Tested with simulated clients: connecting, unique player IDs, position and rotation relay, dropped-connection detection.",
+      "status": "done",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 3,
+      "title": "Game client & launcher prototype",
+      "description": "First prototype is done. Accurate tracking of in-game position and view direction is being verified.",
+      "status": "in-progress",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 4,
+      "title": "First milestone: two real players, 15 minutes",
+      "description": "Two Watch Dogs 2 clients on one server see each other: player spawning, position and rotation sync, leaving and rejoining without duplicates, at least 15 minutes of stable play.",
+      "status": "planned",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 5,
+      "title": "Smooth movement",
+      "description": "Natural movement between two server updates, even with changing network latency.",
+      "status": "planned",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 6,
+      "title": "Shared vehicles",
+      "description": "From getting in to passenger seats, every player sees the same thing.",
+      "status": "planned",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 7,
+      "title": "Custom game modes (Lua)",
+      "description": "Server creators add jobs, missions or roleplay features with Lua scripts.",
+      "status": "planned",
+      "updatedAt": 1797487655914
+    },
+    {
+      "id": 8,
+      "title": "More players",
+      "description": "Raising the player count step by step while measuring latency, bandwidth and server load.",
+      "status": "planned",
+      "updatedAt": 1797487655914
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": 1,
+      "title": "Windows start scripts not tested yet",
+      "description": "The launcher demo was built and tested on Linux. The Windows start scripts have not been tested yet.",
+      "component": "Launcher",
+      "createdAt": 1797488632458
+    }
+  ],
   "posts": [
+    {
+      "id": 8,
+      "kind": "announcement",
+      "title": "Try the WD2MP client preview in your browser",
+      "body": "The WD2MP launcher demo now runs right on this website, no download needed.\n\n**What you can try**\n- Home screen with Play, last connected server and featured servers\n- Server browser with search, filters, player counts and ping\n- Quick Join, favorites and join history\n- The F8 client console\n\n**Good to know**\nThis is demo 0.1.0. The servers are sample data, and nothing connects to Watch Dogs 2 yet. Your settings and favorites stay in your own browser.\n\nOpen it in the Client preview section above, or in a full window: https://craigthereal.github.io/WD2MP/preview/",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797489599232
+    },
+    {
+      "id": 7,
+      "kind": "announcement",
+      "title": "Language channels and how to join",
+      "body": "**Chat in your language**\n#english is for English chat, #magyar is for Hungarian (magyar nyelvű beszélgetés).\n\n**How to join WD2MP**\nThe server is invite-only to keep trolls and spam accounts out. New members get in with:\n- a **friend code** (WD2-XXXX-XXXX) from a member, entered in #enter-code, or\n- a **supporter membership** at https://ko-fi.com/wd2mp/shop, which unlocks access instantly.\n\nMembers can request friend codes from the bot. New accounts are approved by a moderator first.",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797489064843
+    },
+    {
+      "id": 6,
+      "kind": "changelog",
+      "title": "Website 2026-12-17",
+      "body": "- New project website in English and Hungarian\n- Redesign: full-width San Francisco hero, section bands, and progress shown as a step track\n- Project status as one board: next milestone and objectives on top, versions and known issues below\n- Development log, roadmap and project status are published automatically from the Discord server\n- Invite-only join section: get in with a member's friend code or a supporter membership\n- Support section: supporter membership through Discord with instant access\n- Browsers no longer mix cached old and new files after an update",
+      "component": "Website",
+      "version": "2026-12-17",
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797489064842
+    },
+    {
+      "id": 5,
+      "kind": "changelog",
+      "title": "Launcher 0.1.0",
+      "body": "- Standalone launcher that runs without Watch Dogs 2 installed; it never starts, reads or changes the game\n- Home screen: big Play tile, last connected server, Quick Join, Favorites and History tiles, featured servers with banners and logos\n- Server browser with search (name, mode, region, tags), one Filters menu (Freeroam, Co-op, Private), player counts and ping\n- Server preview opens under its row: banner, description, mode, tags and a Join button\n- Quick Join picks a public server with a free slot and the best ping, favorites first\n- Favorites: heart any server; favorites float to the top and can be shown on their own\n- History of your last 8 joins\n- Client Updates feed with release notes\n- Settings are saved locally; profile sign-in options are placeholders for now\n- F8 console (also a Console button): resizable overlay with help, clear and refresh\n- Demo only: servers are sample data, and Join does not connect yet\n- Tested on Linux; the Windows start scripts are not tested yet",
+      "component": "Launcher",
+      "version": "0.1.0",
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797489064841
+    },
+    {
+      "id": 4,
+      "kind": "announcement",
+      "title": "Roadmap and status changelog published",
+      "body": "We've published the first WD2MP roadmap and a status changelog, so you can follow where multiplayer stands.\n\n**Where to look**\n- #roadmap: milestones in planned order, with the status of each\n- #changelog: what works today in the server, client and launcher\n- On this website: dev log, project status and roadmap\n\n**Right now**\nThe dedicated server and its networking work with simulated clients. The next big step is the first milestone: two real Watch Dogs 2 clients playing together on one server for at least 15 minutes.\n\nGame mode ideas are welcome in #suggestions.",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797487723616
+    },
+    {
+      "id": 3,
+      "kind": "devupdate",
+      "title": "Development Update: December 17, 2026",
+      "body": "A short look at where WD2MP stands and what comes next.\n\n**Where we are**\n- **Dedicated server:** runs on its own. Name, port and player slots are configurable, and the console can list players.\n- **Networking:** tested with simulated clients: connecting, unique IDs, position and rotation relay, and disconnect detection all work.\n- **Client & launcher:** first prototype is done. Accurate in-game position and facing tracking is still being verified.\n- **Shared world:** showing and moving the other player's character is the next piece of work.\n\n**Versions:** Server 0.2.2 · Launcher 0.1.0 · Client 0.0.1\n\n**Next milestone: two real clients, one city**\nTwo players join the same server and meet in San Francisco. When one walks across the street, stops and turns back, the other sees exactly that. Leaving removes the character, and rejoining spawns only one copy. The test passes when two real Watch Dogs 2 clients play together stably for at least **15 minutes**.\n\n**New on the website**\nRedesigned site with a single project status board and a progress track, an invite-only join section, and supporter membership through Discord for instant access.\n\n**After that**\nSmooth movement between server updates, shared vehicles, Lua-scripted game modes, and raising the player count step by step.\n\n**Feedback**\nWhat game mode would you try first? Tell us in #suggestions or on GitHub Issues.",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797487723615
+    },
+    {
+      "id": 2,
+      "kind": "changelog",
+      "title": "Multiplayer status",
+      "body": "**Server 0.2.2**\n- ✓ Dedicated server starts on its own\n- ✓ Server name, port and player limit are configurable\n- ✓ Player list can be queried from the console\n- ✓ Networking works with simulated test clients: connecting, unique player IDs, position and rotation relay, dropped-connection detection\n\n**Client 0.0.1**\n- ✓ First game client prototype is done\n- ◷ Accurate tracking of in-game position and view direction is still being verified\n\n**Launcher 0.1.0**\n- ✓ First launcher prototype is done\n\n**Shared world**\n- ◷ Showing and moving the other player's character in the game: not solved yet\n- ◷ Shared play between two real Watch Dogs 2 clients: not confirmed yet\n\n**Next milestone: two real players, 15 minutes**\nTwo players join the same server and meet in the city. Movement and turning must be visible in both directions. A player who leaves disappears, and on rejoining appears only once. The goal is to play together stably for at least 15 minutes.\n\n*No playable release yet.*",
+      "component": null,
+      "version": null,
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797487462444
+    },
     {
       "id": 1,
       "kind": "devupdate",
