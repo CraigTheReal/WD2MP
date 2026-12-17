@@ -15,8 +15,8 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero.webp" as="image">
-  <link rel="stylesheet" href="assets/style.css?v=2dbbd80a">
-  <script src="assets/app.js?v=c1182aa6" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=7e2bd659">
+  <script src="assets/app.js?v=c9ffdb97" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -27,6 +27,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#progress" data-i18n="nav.progress">Progress</a>
+      <a href="#preview" data-i18n="nav.preview">Preview</a>
       <a href="#status" data-i18n="nav.status">Status</a>
       <a href="#log" data-i18n="nav.log">Dev log</a>
       <a href="#support" data-i18n="nav.support">Support</a>
@@ -119,6 +120,23 @@
             <li data-i18n="ms.c3">Two real clients play together stably for at least 15 minutes</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section id="preview" class="band preview">
+      <div class="wrap">
+        <div class="preview-head">
+          <div>
+            <h2 data-i18n="preview.title">Client preview</h2>
+            <p class="big" data-i18n="preview.lead">Try the WD2MP launcher right here: the home screen, the server browser, Quick Join, favorites and the F8 console.</p>
+          </div>
+          <a class="btn btn-light" href="preview/" target="_blank" rel="noopener" data-i18n="preview.open">Open in full window</a>
+        </div>
+        <div class="screen" id="preview-screen">
+          <iframe id="preview-frame" src="preview/" title="WD2MP client preview" loading="lazy"></iframe>
+          <a class="screen-link" href="preview/" target="_blank" rel="noopener" aria-label="Open the client preview"></a>
+        </div>
+        <p class="preview-note" data-i18n="preview.note">Demo 0.1.0. The servers are sample data, and nothing connects to Watch Dogs 2 yet. Settings and favorites stay in your browser.</p>
       </div>
     </section>
 

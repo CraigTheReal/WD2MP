@@ -169,6 +169,19 @@ p { margin: 0 0 12px; }
 
 .maint { background: #5a4630; padding-top: 16px; padding-bottom: 16px; text-align: center; }
 
+/* ---------------------------------------------------------------- client preview */
+
+.preview { background: var(--deep); }
+.preview-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 30px; }
+.preview-head .big { margin: 0; }
+.screen {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 8px; background: var(--night); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.screen iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; }
+.screen-link { display: none; position: absolute; inset: 0; }
+.preview-note { color: var(--dim); font-size: 14px; margin: 16px 0 0; }
+
 /* ---------------------------------------------------------------- status */
 
 .status { background: var(--night); }
@@ -329,5 +342,7 @@ p { margin: 0 0 12px; }
   .post, .rm li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .cell strong { font-size: 22px; }
   .post-date b { display: inline; margin-right: 6px; }
+  .screen iframe { pointer-events: none; }
+  .screen-link { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

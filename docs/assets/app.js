@@ -9,6 +9,11 @@
     'nav.log': 'Fejlesztési napló',
     'nav.community': 'Közösség',
     'nav.support': 'Támogatás',
+    'nav.preview': 'Előnézet',
+    'preview.title': 'Kliens előnézet',
+    'preview.lead': 'Próbáld ki itt a WD2MP indítót: a kezdőképernyőt, a szerverböngészőt, a gyors csatlakozást, a kedvenceket és az F8 konzolt.',
+    'preview.open': 'Megnyitás teljes ablakban',
+    'preview.note': 'Demó, 0.1.0. A szerverek mintaadatok, és még semmi nem csatlakozik a Watch Dogs 2-höz. A beállítások és a kedvencek a böngésződben maradnak.',
     'support.title': 'Támogasd a WD2MP-t',
     'support.text': 'A WD2MP szabadidőben készül. Ha segítenél, megvásárolhatod a hozzáférést: ezzel a fejlesztést támogatod, és azonnal bejutsz a Discord-szerverre.',
     'support.button': 'Hozzáférés vásárlása',
@@ -360,6 +365,15 @@
     });
   }
   $('#more').addEventListener('click', () => { state.shown += PAGE; renderPosts(); });
+
+  // Client preview: the launcher runs at 1280×720 inside the frame and is scaled to the width of the page.
+  const screen = $('#preview-screen');
+  const frame = $('#preview-frame');
+  if (screen && frame) {
+    const fit = () => { frame.style.transform = `scale(${screen.clientWidth / 1280})`; };
+    new ResizeObserver(fit).observe(screen);
+    fit();
+  }
 
   const nav = $('.nav');
   const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
