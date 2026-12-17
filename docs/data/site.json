@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": 1797460276407,
+  "updatedAt": 1797468499087,
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
     "memberCount": 4,
@@ -24,5 +24,17 @@
   },
   "roadmap": [],
   "knownIssues": [],
-  "posts": []
+  "posts": [
+    {
+      "id": 1,
+      "kind": "devupdate",
+      "title": "First Look at the WD2MP Beta Client",
+      "body": "The WD2MP beta client is built to be quick and easy to read. A softly blurred San Francisco sits behind clean, borderless panels, so the servers stand out, not the decoration.\n\nThe home screen puts what you need first: a Quick Play tile that picks a public server with a free slot and the best ping (favorites first), your recently joined server, and a row of featured servers. The full server browser shows player counts and ping at a glance, with search and favorites. A built-in console (F8) and a simple settings menu cover the rest.",
+      "component": null,
+      "version": null,
+      "url": "https://cdn.discordapp.com/attachments/1582858621597913243/1582921666109898944/Kepernyokep_20261216_122851.png?ex=6b24822e&is=6b2330ae&hm=e03e3a41474c0b161794ff5cdfb776299ebba5ca61c0e4c09d3ebde95c8db5cd&",
+      "author": "𝙋𝙤𝙘𝙤𝙮𝙤",
+      "createdAt": 1797468499087
+    }
+  ]
 }
