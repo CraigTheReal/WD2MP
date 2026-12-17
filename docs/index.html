@@ -13,14 +13,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WD2MP · Watch Dogs 2 Multiplayer logo over San Francisco">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#161c1e">
+  <meta name="theme-color" content="#0d0e11">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero.webp" as="image">
   <link rel="preload" href="assets/logo-long.webp" as="image">
-  <link rel="stylesheet" href="assets/style.css?v=d089c284">
+  <link rel="stylesheet" href="assets/style.css?v=af8bda38">
   <script src="assets/app.js?v=ac0c64d1" defer></script>
 </head>
 <body>
@@ -84,24 +85,28 @@
         <ol class="track">
           <li class="done">
             <span class="mark"></span>
+            <img class="gi" src="assets/gfx/icons/server.webp" alt="" width="96" height="96" loading="lazy">
             <span class="state" data-i18n="st.works">Works</span>
             <h3 data-i18n="areas.server">Dedicated server</h3>
             <p data-i18n="areas.serverText">Starts on its own. Name, port and player limit can be configured. The player list can be queried from the console.</p>
           </li>
           <li class="done">
             <span class="mark"></span>
+            <img class="gi" src="assets/gfx/icons/signal.webp" alt="" width="96" height="96" loading="lazy">
             <span class="state" data-i18n="st.testClients">Works with test clients</span>
             <h3 data-i18n="areas.network">Networking</h3>
             <p data-i18n="areas.networkText">Connecting, unique ids, forwarding position and rotation, and detecting dropped connections.</p>
           </li>
           <li class="partial">
             <span class="mark"></span>
+            <img class="gi" src="assets/gfx/icons/monitor.webp" alt="" width="96" height="96" loading="lazy">
             <span class="state" data-i18n="st.prototype">Prototype</span>
             <h3 data-i18n="areas.client">Game client &amp; launcher</h3>
             <p data-i18n="areas.clientText">The first prototype is done. Accurate tracking of in-game position and view direction still has to be verified.</p>
           </li>
           <li class="open">
             <span class="mark"></span>
+            <img class="gi" src="assets/gfx/icons/users.webp" alt="" width="96" height="96" loading="lazy">
             <span class="state" data-i18n="st.open">Not solved yet</span>
             <h3 data-i18n="areas.shared">Shared world</h3>
             <p data-i18n="areas.sharedText">Showing and moving the other player's character in the game.</p>
@@ -203,10 +208,10 @@
       <div class="wrap">
         <h2 data-i18n="next.title">Where it goes next</h2>
         <div class="next">
-          <div><h3 data-i18n="next.smoothT">Smooth movement</h3><p data-i18n="next.smooth">Natural movement between two server updates, even with changing network latency.</p></div>
-          <div><h3 data-i18n="next.vehiclesT">Shared vehicles</h3><p data-i18n="next.vehicles">From getting in to passenger seats, every participant sees the same thing.</p></div>
-          <div><h3 data-i18n="next.modesT">Custom game modes</h3><p data-i18n="next.modes">Server creators add jobs, missions or roleplay features with Lua scripts.</p></div>
-          <div><h3 data-i18n="next.playersT">More players</h3><p data-i18n="next.players">Raising the player count step by step while measuring latency, bandwidth and server load.</p></div>
+          <div><img class="gi" src="assets/gfx/icons/target.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="next.smoothT">Smooth movement</h3><p data-i18n="next.smooth">Natural movement between two server updates, even with changing network latency.</p></div>
+          <div><img class="gi" src="assets/gfx/icons/car.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="next.vehiclesT">Shared vehicles</h3><p data-i18n="next.vehicles">From getting in to passenger seats, every participant sees the same thing.</p></div>
+          <div><img class="gi" src="assets/gfx/icons/code.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="next.modesT">Custom game modes</h3><p data-i18n="next.modes">Server creators add jobs, missions or roleplay features with Lua scripts.</p></div>
+          <div><img class="gi" src="assets/gfx/icons/trophy.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="next.playersT">More players</h3><p data-i18n="next.players">Raising the player count step by step while measuring latency, bandwidth and server load.</p></div>
         </div>
         <div id="milestones" hidden>
           <h3 class="list-title" data-i18n="roadmap.title">Announced milestones</h3>
@@ -225,9 +230,9 @@
           <p id="support-soon" class="sub" data-i18n="support.soon">Buying access will open soon. Until then, ask a member for a friend code.</p>
         </div>
         <ul class="perks">
-          <li><h3 data-i18n="support.p1t">Instant access</h3><p data-i18n="support.p1">The whole Discord server unlocks automatically, no code needed.</p></li>
-          <li><h3 data-i18n="support.p2t">PayPal or card</h3><p data-i18n="support.p2">Payment is handled by the payment provider. The project never sees your card details.</p></li>
-          <li><h3 data-i18n="support.p3t">No pay-to-win</h3><p data-i18n="support.p3">Support helps development. It does not buy advantages in the game or on servers.</p></li>
+          <li><img class="gi" src="assets/gfx/icons/key.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="support.p1t">Instant access</h3><p data-i18n="support.p1">The whole Discord server unlocks automatically, no code needed.</p></li>
+          <li><img class="gi" src="assets/gfx/icons/shield.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="support.p2t">PayPal or card</h3><p data-i18n="support.p2">Payment is handled by the payment provider. The project never sees your card details.</p></li>
+          <li><img class="gi" src="assets/gfx/icons/fist.webp" alt="" width="96" height="96" loading="lazy"><h3 data-i18n="support.p3t">No pay-to-win</h3><p data-i18n="support.p3">Support helps development. It does not buy advantages in the game or on servers.</p></li>
         </ul>
       </div>
     </section>
