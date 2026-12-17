@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": 1797489599232,
+  "updatedAt": 1797492057177,
   "discord": {
     "invite": "https://discord.gg/HjV2RuTr75",
     "memberCount": 4,
@@ -22,9 +22,9 @@
       "phase": "Early development",
       "server_version": "0.2.2",
       "sync_status": "Works with test clients; not yet with two real game clients",
-      "testing_status": "Internal only, no public test builds yet"
+      "testing_status": "Internal only, no public test builds yet. Closed alpha planned after the first milestone (no date yet)"
     },
-    "updatedAt": 1797488632458
+    "updatedAt": 1797492057177
   },
   "roadmap": [
     {
@@ -94,6 +94,17 @@
     }
   ],
   "posts": [
+    {
+      "id": 9,
+      "kind": "changelog",
+      "title": "Discord server 2026-12-17",
+      "body": "- New #public-chat: everyone can chat for free, no access code needed (slowmode, no links or files)\n- FAQ, rules and support info updated: how to chat, how testing will work, supporter access only through the official shop\n- The client post now says clearly that the launcher is a UI preview with demo data\n- Prepared a tester access system for a future closed alpha (personal one-time keys, tester roles, giveaways). It is switched off: no keys and no test builds are handed out until the first multiplayer milestone (two real game clients playing together) is reached",
+      "component": "Discord server",
+      "version": "2026-12-17",
+      "url": null,
+      "author": "WD2MP Team",
+      "createdAt": 1797492057177
+    },
     {
       "id": 8,
       "kind": "announcement",
@@ -174,11 +185,11 @@
     {
       "id": 1,
       "kind": "devupdate",
-      "title": "First Look at the WD2MP Beta Client",
-      "body": "The WD2MP beta client is built to be quick and easy to read. A softly blurred San Francisco sits behind clean, borderless panels, so the servers stand out, not the decoration.\n\nThe home screen puts what you need first: a Quick Play tile that picks a public server with a free slot and the best ping (favorites first), your recently joined server, and a row of featured servers. The full server browser shows player counts and ping at a glance, with search and favorites. A built-in console (F8) and a simple settings menu cover the rest.",
+      "title": "First Look at the WD2MP Launcher (UI preview)",
+      "body": "The WD2MP launcher is built to be quick and easy to read. A softly blurred San Francisco sits behind clean, borderless panels, so the servers stand out, not the decoration.\n\nThe home screen puts what you need first: a Quick Play tile that picks a public server with a free slot and the best ping (favorites first), your recently joined server, and a row of featured servers. The full server browser shows player counts and ping at a glance, with search and favorites. A built-in console (F8) and a simple settings menu cover the rest.\n\nStatus: this is an early UI preview. The servers and player counts are demo data, and the launcher does not start the game or connect to real servers yet. You can try it in your browser: https://craigthereal.github.io/WD2MP/#preview",
       "component": null,
       "version": null,
-      "url": "https://cdn.discordapp.com/attachments/1582858621597913243/1582921666109898944/Kepernyokep_20261216_122851.png?ex=6b24822e&is=6b2330ae&hm=e03e3a41474c0b161794ff5cdfb776299ebba5ca61c0e4c09d3ebde95c8db5cd&",
+      "url": "https://craigthereal.github.io/WD2MP/assets/client-preview.webp",
       "author": "𝙋𝙤𝙘𝙤𝙮𝙤",
       "createdAt": 1797468499087
     }
